@@ -28,7 +28,7 @@ import {
     Timer,
     Target,
     Terminal,
-    Send,
+    Rocket,
 } from "lucide-react"
 
 import { MOCK_HISTORY } from "@/lib/demo-data"
@@ -43,7 +43,7 @@ export default function PMSidebar() {
         { label: "Command Core", icon: Command, href: "/chat", exact: true, color: "text-[#FF6B00]", bg: "bg-[#FF6B00]", shadow: "shadow-[0_0_12px_rgba(255,107,0,0.6)]" },
         { label: "War Room Blitz", icon: Terminal, href: "/chat?q=war", color: "text-rose-500", bg: "bg-rose-500", shadow: "shadow-[0_0_12px_rgba(244,63,94,0.6)]" },
         { label: "PMF Validation", icon: Shield, href: "/chat?q=pmf", color: "text-emerald-400", bg: "bg-emerald-400", shadow: "shadow-[0_0_12px_rgba(52,211,153,0.6)]" },
-        { label: "Outbound AI", icon: Send, href: "/chat?q=outreach", color: "text-cyan-400", bg: "bg-cyan-400", shadow: "shadow-[0_0_12px_rgba(34,211,238,0.6)]" },
+        { label: "Outbound AI", icon: Rocket, href: "/chat?q=outreach", color: "text-cyan-400", bg: "bg-cyan-400", shadow: "shadow-[0_0_12px_rgba(34,211,238,0.6)]" },
         { label: "Lead Triage", icon: Target, href: "/chat?q=score", color: "text-amber-400", bg: "bg-amber-400", shadow: "shadow-[0_0_12px_rgba(251,191,36,0.6)]" },
         { label: "Active Integrations", icon: Network, href: "/chat?q=integrations", color: "text-indigo-400", bg: "bg-indigo-400", shadow: "shadow-[0_0_12px_rgba(129,140,248,0.6)]" },
     ]

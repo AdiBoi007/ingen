@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowUpRight, Brain, BarChart3, Bot, Terminal } from "lucide-react"
+import { ArrowUp, ArrowUpRight, Brain, BarChart3, Bot, Terminal } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Inter } from "next/font/google"
 import { OmniLogo } from "@/components/omni-logo"
@@ -182,10 +182,10 @@ function AgentChatCore() {
                             disabled={!inputValue.trim() || isTyping}
                             className={cn(
                                 "absolute right-2 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200",
-                                inputValue.trim() && !isTyping ? "bg-indigo-500 text-white hover:scale-105 shadow-[0_0_10px_rgba(99,102,241,0.5)]" : "bg-white/10 text-white/30"
+                                inputValue.trim() && !isTyping ? "bg-white text-black hover:scale-105 shadow-[0_0_15px_rgba(255,255,255,0.4)]" : "bg-white/10 text-white/30"
                             )}
                         >
-                            <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                            <ArrowUp className="w-4 h-4 stroke-[3]" />
                         </button>
                     </form>
                     <div className="flex items-center justify-center gap-6 mt-4 text-[10px] text-white/40 font-semibold uppercase tracking-widest">
@@ -240,7 +240,7 @@ function AgentChatCore() {
                     {mode === "pipeline" && <RevenueIntel data={SALES_REVENUE_DATA} />}
                     {mode === "growth_team" && <GrowthTeamStatus agents={SALES_AGENTS as any} />}
                     {mode === "research_deep_dive" && <ResearchDeepDive data={SALES_RESEARCH_DATA} />}
-                    {mode === "outreach_campaign" && <OutreachCampaign data={SALES_OUTREACH_DATA} />}
+                    {(mode === "outreach_campaign" || mode === "incubator") && <OutreachCampaign data={SALES_OUTREACH_DATA} />}
                     {mode === "revenue_analytics" && <RevenueIntel data={SALES_REVENUE_DATA} />}
                     {mode === "budget_allocator" && <BudgetAllocator data={SALES_FORECAST_DATA as any} />}
                     {mode === "poaching_hunter" && <PoachingScanner data={SALES_POACHING_DATA as any} />}

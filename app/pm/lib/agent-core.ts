@@ -68,23 +68,7 @@ export async function parseCentralAgentIntent(input: string, context = DEMO_AGEN
         }
     }
 
-    // ─── 2. Active Action Push (Incubator/Execution) ───
-    if (lowerInput.includes("execute") || lowerInput.includes("launch") || lowerInput.includes("experiment") || lowerInput.includes("action")) {
-        return {
-            mode: "incubator",
-            tone: "hot",
-            message: `Initiating momentum loop. You're on a ${context.activeStreak}-day build streak. I've launched the A/B pricing experiment and queued 50 cold DMs for the primary audience.\n\nDon't drop the ball now. Review the copy and hit deploy.`,
-            steps: [
-                "Awakening Experiment Agent...",
-                "Drafting 50 dynamic cold outreach variants...",
-                "Configuring Stripe A/B test webhooks...",
-                "Synchronizing with LinkedIn automation queue..."
-            ],
-            nextAction: "Review & Deploy DMs"
-        }
-    }
-
-    // ─── 2B. Deploy DMs (Outreach Trigger) ───
+    // ─── 2. Deploy DMs (Outreach Trigger) - MUST BE BEFORE INCUBATOR ───
     if (lowerInput.includes("review & deploy dms") || lowerInput.includes("deploy dms") || lowerInput.includes("outreach") || lowerInput.includes("campaign")) {
         return {
             mode: "auto_follow_up",
@@ -97,6 +81,22 @@ export async function parseCentralAgentIntent(input: string, context = DEMO_AGEN
                 "Initializing sentiment tracking webhooks..."
             ],
             nextAction: "View Live Campaign"
+        }
+    }
+
+    // ─── 2B. Active Action Push (Incubator/Execution) ───
+    if (lowerInput.includes("execute") || lowerInput.includes("launch") || lowerInput.includes("experiment") || lowerInput.includes("action")) {
+        return {
+            mode: "incubator",
+            tone: "hot",
+            message: `Initiating momentum loop. You're on a ${context.activeStreak}-day build streak. I've launched the A/B pricing experiment and queued 50 cold DMs for the primary audience.\n\nDon't drop the ball now. Review the copy and hit deploy.`,
+            steps: [
+                "Awakening Experiment Agent...",
+                "Drafting 50 dynamic cold outreach variants...",
+                "Configuring Stripe A/B test webhooks...",
+                "Synchronizing with LinkedIn automation queue..."
+            ],
+            nextAction: "Review & Deploy DMs"
         }
     }
 
